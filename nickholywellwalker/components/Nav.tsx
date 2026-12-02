@@ -15,8 +15,8 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav className="w-full bg-white">
-      <ul className="mx-auto flex max-w-4xl items-center justify-center gap-10 px-6 py-6 sm:gap-14 md:gap-20">
+    <nav className="w-full">
+      <ul className="mx-auto flex max-w-4xl flex-wrap items-center justify-center px-4 py-5">
         {links.map(({ href, label }) => {
           const isActive =
             href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -25,8 +25,11 @@ export default function Nav() {
             <li key={href}>
               <Link
                 href={href}
-                className={`text-[11px] font-medium uppercase tracking-[0.22em] transition-opacity hover:opacity-60 sm:text-xs ${
-                  isActive ? "text-black opacity-100" : "text-black/80"
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex min-h-11 items-center px-5 text-[15px] font-light uppercase tracking-[0.03em] transition-colors hover:text-black ${
+                  isActive
+                    ? "text-black underline decoration-1 underline-offset-[7px]"
+                    : "text-[#1c1c1c]"
                 }`}
               >
                 {label}
