@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Jost } from "next/font/google";
 import Nav from "@/components/Nav";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Nick Holywell Walker",
-  description: "Nick Holywell Walker",
+  title: "Nick Holywell-Walker | Composer",
+  description:
+    "Nick Holywell-Walker, composer for television drama, documentary and commercials.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-white font-sans text-black">
+    <html lang="en-GB" className={`${jost.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-[#f4f4f3] font-sans font-light tracking-[-0.015em] text-[#1c1c1c]">
         <Nav />
         {children}
       </body>
