@@ -11,20 +11,42 @@ export default function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus("error");
+      setNote("The contact form isn’t switched on yet.");
+      return;
+    }
+
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
+
+    // Honeypot — bots fill this; real users never see it
+    if (data.botcheck) {
+      setStatus("sent");
+      setNote("");
+      form.reset();
+      return;
+    }
 
     setStatus("sending");
     setNote("Sending…");
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          from_name: "nickholywellwalker.com",
+          subject: `Website message from ${String(data.name || "visitor")}`,
+        }),
       });
 
       const result = await response.json();
