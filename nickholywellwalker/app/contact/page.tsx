@@ -2,6 +2,8 @@ import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 
 export default function ContactPage() {
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-6 py-12">
       <h1 className="text-center text-base font-normal tracking-tight text-black sm:text-lg">
@@ -18,7 +20,7 @@ export default function ContactPage() {
           priority
         />
 
-        <ContactForm />
+        <ContactForm accessKey={accessKey} />
       </div>
 
       <p className="mt-auto pt-16 text-center text-xs tracking-wide text-zinc-600">
