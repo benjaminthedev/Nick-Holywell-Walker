@@ -4,14 +4,17 @@ import { FormEvent, useState } from "react";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function ContactForm() {
+type Props = {
+  accessKey?: string;
+};
+
+export default function ContactForm({ accessKey }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
       setStatus("error");
       setNote("The contact form isn’t switched on yet.");
